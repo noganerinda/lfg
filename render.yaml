@@ -1,0 +1,12 @@
+# Render Blueprint: 저장소 루트에 두면 "New > Blueprint" 로 자동 설정됩니다.
+# (이 폴더가 저장소의 하위 폴더라면 rootDir 줄의 주석을 풀고 폴더명을 적으세요)
+services:
+  - type: web
+    name: text-roguelike
+    runtime: static
+    # rootDir: pygame_roguelike
+    buildCommand: pip install -r requirements.txt && python -m pygbag --build .
+    staticPublishPath: build/web
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
